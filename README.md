@@ -24,4 +24,12 @@ claude --plugin-dir .
 
 Try `/summarize <some text>`, ask "how many words are in <file>" to trigger `text-stats`, or edit a file and check `edit-log.txt`.
 
+## GitHub Actions integration
+
+`.github/workflows/claude.yml` and `.github/workflows/claude-code-review.yml` are set up so `@claude` can respond to issue/PR mentions and automatically review new PRs. This repo was configured manually (rather than via `/install-github-app`, which requires an interactive session and an authenticated `gh` CLI):
+
+1. Install the [Claude GitHub App](https://github.com/apps/claude) on `karim107-git/claude_test`.
+2. Add a repo secret named `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions) with a valid Anthropic API key, or `CLAUDE_CODE_OAUTH_TOKEN` if using a long-lived OAuth token instead (update the workflow files' `anthropic_api_key` line to `claude_code_oauth_token` if so).
+3. Push these workflow files to GitHub (they only take effect on the default branch or in a PR that modifies them).
+
 
