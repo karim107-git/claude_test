@@ -7,7 +7,7 @@ Given a target file path (ask the user if it's ambiguous which file they mean):
 
 1. Run:
    ```
-   python "${CLAUDE_PLUGIN_ROOT}/skills/text-stats/scripts/word_count.py" <file>
+   python "${CLAUDE_PLUGIN_ROOT}/skills/text-stats/scripts/word_count.py" "<file>"
    ```
 2. The script prints JSON with `lines`, `words`, `characters`, and `topWords` (the 5 most frequent non-stopword tokens with counts).
 3. Report the results as a short readable summary, not raw JSON.

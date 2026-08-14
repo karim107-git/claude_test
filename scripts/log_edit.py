@@ -13,6 +13,8 @@ def main():
         payload = json.loads(raw) if raw else {}
     except json.JSONDecodeError:
         payload = {}
+    if not isinstance(payload, dict):
+        payload = {}
 
     tool_input = payload.get("tool_input") or {}
     file_path = tool_input.get("file_path") or tool_input.get("path") or "unknown"

@@ -14,8 +14,12 @@ def main():
         print("Usage: word_count.py <file>", file=sys.stderr)
         sys.exit(1)
 
-    with open(sys.argv[1], "r", encoding="utf-8") as f:
-        text = f.read()
+    try:
+        with open(sys.argv[1], "r", encoding="utf-8") as f:
+            text = f.read()
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"Error reading {sys.argv[1]}: {e}", file=sys.stderr)
+        sys.exit(1)
 
     lines = text.splitlines()
     words = text.split()
