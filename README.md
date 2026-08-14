@@ -1,3 +1,4 @@
+
 # PJ3
 
 Claude Code plugin.
@@ -22,3 +23,5 @@ claude --plugin-dir .
 ```
 
 Try `/summarize <some text>`, ask "how many words are in <file>" to trigger `text-stats`, or edit a file and check `edit-log.txt`.
+
+
